@@ -190,8 +190,8 @@ footer{border-top:2px solid var(--ink);padding-block:18px 40px;font-size:13px;co
         <tr><td>Gold-crowned gate 132</td><td>14107, 1922</td><td>1692, 165</td><td>Lit. You walked it.</td></tr>
         <tr><td>Gold-crowned gate 120</td><td>13547, 1322</td><td>1692, 165</td><td>Unlit. Shares 132's portal.</td></tr>
         <tr><td>Blossomgate</td><td>-6251, 923</td><td>-782, 115</td><td>Lit. Not visited.</td></tr>
-        <tr><td>Cave portal, Oct 3</td><td>-7627, 243</td><td>-957, 28</td><td>Lit. Pair likely.</td></tr>
-        <tr><td>Netherrack portal, Sept 1</td><td>9937, 1580</td><td>1251, 213</td><td>Lit. Pair likely.</td></tr>
+        <tr><td>Cave portal, Oct 3</td><td>-7627, 243</td><td>-957, 28</td><td>Unlit. Nether side lit. Pair likely.</td></tr>
+        <tr><td>Netherrack portal, Sept 1</td><td>9937, 1580</td><td>1251, 213</td><td>Unlit. Nether side lit. Pair likely.</td></tr>
       </tbody>
     </table></div>
     <div class="conv">
@@ -257,7 +257,7 @@ footer{border-top:2px solid var(--ink);padding-block:18px 40px;font-size:13px;co
 (function(){
   var $=function(s){return document.querySelector(s)};
   var NS='http://www.w3.org/2000/svg';
-  /* his gates; nether = floor(overworld / 8) */
+  /* his gates; nether = floor(overworld / 8). lit = the Nether side, which routing uses; the cave and rack Overworld frames were unlit in the screenshots */
   var G=[
     {k:'home',name:'Home under the bell',o:[259,2466],n:[32,308],lit:false,plan:true},
     {k:'g132',name:'Gold-crowned gate 132',o:[14107,1922],n:[1692,165],lit:true},
@@ -348,7 +348,7 @@ footer{border-top:2px solid var(--ink);padding-block:18px 40px;font-size:13px;co
     var close=Math.abs(dx)+Math.abs(dz)<=16;
     if(!rows.length)rows=[['✓','These X/Z coordinates match '+t.name+'. Check height and terrain.'+(t.plan?' The portal is planned, not built.':t.likely?' The portal pairing is unconfirmed.':' Locate the portal before stepping through.')]];
     else if(close)rows.unshift(['•','You are near '+t.name+'. These are the remaining directions.']);
-    $('#route-evidence').textContent=t.plan?'Planned destination: no working portal is confirmed here.':t.likely?'Unconfirmed pairing: these coordinates come from the recorded screenshots, not a completed return walk.':t.k==='blos'?'Recorded as lit but not visited. Confirm the connection before relying on it.':'Recorded as lit and walked. Gate 132 and gate 120 share this Nether portal; your return can emerge at gate 120.';
+    $('#route-evidence').textContent=t.plan?'Planned destination: no working portal is confirmed here.':t.likely?'Unconfirmed pairing: the Nether side was lit in the screenshots, but its likely Overworld frame was unlit. You may come out somewhere else.':t.k==='blos'?'Recorded as lit but not visited. Confirm the connection before relying on it.':'Recorded as lit and walked. Gate 132 and gate 120 share this Nether portal; your return can emerge at gate 120.';
     st.innerHTML=rows.map(function(r){return '<li><span class="arrow" aria-hidden="true">'+r[0]+'</span><span>'+r[1]+'</span></li>'}).join('');
     var d=Math.abs(dx)+Math.abs(dz);
     eta.textContent=close?'':'Going to '+t.name+': '+d+' blocks, about '+Math.max(1,Math.round(d/4.3/60))+' min walking, '+Math.max(1,Math.round(d/5.6/60))+' sprinting.';
